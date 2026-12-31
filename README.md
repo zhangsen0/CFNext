@@ -1,25 +1,31 @@
 # CFNext 订阅管理器
 
 > 部署在 Cloudflare Workers / Pages 的代理订阅管理面板，单文件同时实现 VLESS / Trojan / XHTTP 多协议代理与图形化配置：`/UUID`（或自定义路径）进入面板，`/sub` 输出订阅；内置节点优选器、节点数量控制、轮询下发、ECH 加密、落地与出站代理及地区 / 运营商 / IP 版本多维筛选，并新增 **MASQUE / 家宽** 三种节点模式与**前后端分离**部署形态。部署即用，绑定 KV 后改完即生效。
+> ### [✨ 点击查看更新日志](https://github.com/PAICNI/CFNext/blob/main/Update%20Log.md) [✈️ 星驰VPN 稳定可靠的VPN](https://invite.xingch.live?code=5886299) [✈️ 四年超稳定老牌机场](https://www.beupisp.com/register?code=5vnEa9vV) [✈️ 超高性价比机场](https://scgdzyy.scl168.club/#/quick?code=yF3gCERW)
 >
 > #### 获取最新代码及明文代码：[✈ Telegram 交流群](https://t.me/SZ_PAI)[✈ Telegram 发布频道](https://t.me/PaiCNX)
 > 
-> #### 一键部署/优选/上报/管理工具：[✨ CFScan专用优选器](https://github.com/PAICNI/CFScan)
+> #### 一键部署/优选/上报/管理工具：[✨ Next Kit 优选管理工具](https://github.com/PAICNI/Next_Kit)
 > 
-> #### 订阅开发者频道，支持开发者：[📺️ 我的 YouTube频道](https://www.youtube.com/@PAI_CN)
+> #### 订阅开发者频道，支持开发者：[📺️ 我的 YouTube频道](https://www.youtube.com/@PAI_CN)   部署及折腾视频教学：[▶️ 3.2.0 部署折腾教程](https://www.youtube.com/watch?v=EZgiKBZRGDA)  
 > 
-> #### 最新版本部署视频教学：[▶️ 3.0 新版本部署教程](https://www.youtube.com/watch?v=CQ8zvWXkZzA)  面板各项功能设置视频教学：[▶️ 2.0 Worker模式视频使用教程](https://youtu.be/1GCZgdGFsk0)
+### 注：仓库不再提供历史明文代码，历史代码请在发布频道内获取，明文代码仅作为开源/二创使用，请勿实例部署；
 > 
-## 注：仓库不再提供历史明文代码，历史代码请在发布频道内获取，明文代码仅作为开源/二创使用，请勿实例部署；
+## [总有煞笔说代码抄袭CFPilot，有安全风险，麻烦自己动动脑子，我的仓库什么时候建立的，我什么时候开源的？我抄袭他？查重报告在这里自己去看](https://github.com/PAICNI/CFNext/blob/main/%E6%9F%A5%E9%87%8D%E6%8A%A5%E5%91%8A/%E4%BB%A3%E7%A0%81%E6%9F%A5%E9%87%8D%E6%8A%A5%E5%91%8A%EF%BC%88CFPilot%EF%BC%89)
 > 
-> ### [✨ 点击查看更新日志](https://github.com/PAICNI/CFNext/blob/main/Update%20Log.md)[✈️ 四年超稳定老牌机场](https://www.beupisp.com/register?code=5vnEa9vV) [✈️ 备用超高性价比机场](https://103.73.220.147:8888/#/register?code=luC4csRk)
-
-
+### Pages部署如出现：10021错误，是因为启动兼容性设置问题。CFNext 3.2.0 的 _worker.js 会在启动时从小说切片还原代码。当前部署环境禁止从字符串生成代码
+**解决办法：**
+> 
+1. 打开 Cloudflare 控制台，进入 Workers 和 Pages → 你的 Pages 项目 → 设置 → 运行时 → 兼容性标志。
+2. 在实际部署的环境中添加 allow_eval_during_startup。正式发布选 Production，预览部署选 Preview。如已有 disallow_eval_during_startup，先移除它。
+3. 保存设置后，重新上传同一个 Pages ZIP 并部署。 Pages 设置说明 · Cloudflare 启动兼容性标志
+也可以把环境的兼容日期设为 2025-06-01 或更新，已有项目优先只加标志。**
+> 
 ## 一、项目概述与兼容性
 
 | 项    | 内容                                                                                              |
 | ---- | ----------------------------------------------------------------------------------------------- |
-| 当前版本 | `3.1.3`                                                                                         |
+| 当前版本 | `3.2.2`                                                                                         |
 | 部署平台 | Cloudflare **Workers** / **Pages**                                                              |
 | 协议   | VLESS / Trojan / XHTTP / MASQUE / OpenVPN（家宽）                                  |
 | 订阅格式 | Clash（mihomo / Verge）、sing-box、Karing、v2rayN等                                                   |
@@ -30,7 +36,7 @@
 
 | #  | 功能               | 说明                                  |
 | -- | ---------------- | ----------------------------------- |
-| 1  | 图形化面板            | `/自定义路径` 进入，玻璃拟态，深 / 浅双主题           |
+| 1  | 图形化面板            | `/自定义路径` 进入深 / 浅双主题           |
 | 2  | 四运行模式            | Worker / MASQUE / 家宽，一键切换    |
 | 3  | 节点优选             | 内置优选源，地区 / 运营商 / IP 版本多维筛选          |
 | 4  | 节点数量控制           | `nodeLimitCount` 默认 300，可调          |
